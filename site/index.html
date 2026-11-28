@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#f3eef8">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="kit/ivyea-kit.css?v=20261128">
 <style>
 :root{
   --ink:#34324d; --ink2:#75738f; --ink3:#a6a4bb; --line:rgba(80,70,140,.10);
@@ -329,30 +330,47 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);margin-top:60px}
   .steps::after{transform:none;transition:none}
 }
 </style>
+<style>
+/* ───── Ivyea 全系列统一视觉（2026-11-28）：结构和交互不动，颜色换成常春藤绿，背景换成 Kit 等高线 ───── */
+:root{--ink:#161b12;--ink2:#454d3d;--ink3:#7a8270;--line:rgba(22,27,18,.10);--warm:#3d5a2a;--warm2:#b9cc98;--lav:#8ea67a;--ok:#6c9a52;
+  --glass:rgba(252,253,250,.62);--glass-line:rgba(255,255,255,.9);--font:var(--ik-sans)}
+body{background:var(--ik-paper)}
+.sky,#dust,.glow{display:none}
+main{position:relative;isolation:isolate;padding-top:var(--ik-top-h)}
+main>.ik-field{position:absolute;top:0;left:0;width:100%;height:min(100vh,980px);z-index:-1}
+main::before{content:"";position:absolute;left:0;right:0;top:calc(min(100vh,980px) - 220px);height:220px;z-index:-1;background:linear-gradient(transparent,var(--ik-paper));pointer-events:none}
+h1,h2{font-weight:500}
+footer.ik-foot{padding:clamp(72px,9vw,120px) 0 36px;margin-top:0}
+h1 em{background-image:linear-gradient(90deg,#3d5a2a,#8ea67a 35%,#b9cc98 55%,#3d5a2a)!important}
+.btn.pri{background:var(--ik-ivy)!important;box-shadow:0 12px 28px -12px rgba(38,59,25,.55)!important}
+.btn.pri:hover{background:var(--ik-ivy-deep)!important}
+</style>
 </head>
 <body>
 <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
 <canvas id="dust" aria-hidden="true"></canvas>
 <div class="glow" id="glow" aria-hidden="true"></div>
 
-<header class="nav" id="nav">
-  <div class="nav-inner">
-    <a class="brand" href="#top"><img src="logo.png" alt=""><span>微光</span><em>Lumen</em></a>
-    <nav class="links" id="links">
-      <span class="pill" id="pill"></span>
-      <a href="#why">为什么</a>
-      <a href="#feel">情绪找歌</a>
-      <a href="#know">懂你</a>
-      <a href="#lyrics">歌词</a>
-      <a href="#faq">问答</a>
+<header class="ik-top">
+  <div class="ik-bar">
+    <a class="ik-brand" href="#top"><img src="logo.png" alt="" width="28" height="28" style="border-radius:50%">微光<span class="sub">Lumen</span></a>
+    <nav class="ik-nav">
+      <a href="#why"><span class="n">01</span>为什么</a>
+      <a href="#feel"><span class="n">02</span>情绪找歌</a>
+      <a href="#know"><span class="n">03</span>懂你</a>
+      <a href="#lyrics"><span class="n">04</span>歌词</a>
+      <a href="#faq"><span class="n">05</span>问答</a>
     </nav>
-    <a class="btn small biz" href="https://ivyea.com/ai/?utm_source=weiguang&amp;utm_medium=product&amp;utm_content=nav">帮公司接 AI</a>
-    <a class="gh-link" href="https://github.com/Hector-xue/weiguang" target="_blank" rel="noopener" aria-label="GitHub 源码"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 00-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 008 0z"/></svg></a>
-    <a class="btn pri small" href="#download">下载</a>
+    <div class="ik-act">
+      <a class="ik-gh" href="https://github.com/Hector-xue/weiguang" target="_blank" rel="noopener" aria-label="GitHub 源码"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <a class="ik-btn sm" href="#download">下载 <span class="arr">→</span></a>
+      <button class="ik-menu" type="button" aria-label="菜单" aria-expanded="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 5h12M2 11h12"/></svg></button>
+    </div>
   </div>
 </header>
 
 <main>
+<canvas class="ik-field" data-i="0.7" data-fx="0.5" data-fy="0.55" aria-hidden="true"></canvas>
 <section class="hero" id="top">
   <span class="badge"><b></b><span class="ver-tag">开源免费</span> · 安卓</span>
   <h1 class="split" id="title">懂你此刻的<br><em>听歌伙伴</em></h1>
@@ -541,12 +559,45 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);margin-top:60px}
 </div></section>
 </main>
 
-<footer><div class="wrap foot">
-  <span class="brand"><img src="logo.png" alt="">微光 Lumen</span>
-  <nav><a href="https://github.com/Hector-xue/weiguang" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/Hector-xue/weiguang/releases" target="_blank" rel="noopener">更新记录</a><a href="https://ivyea.com/?utm_source=wg&amp;utm_medium=footer#products" target="_blank" rel="noopener">Ivyea 全部产品</a><a href="https://qianmian.ivyea.com/?utm_source=wg&amp;utm_medium=footer" target="_blank" rel="noopener">千面 · 电商 AI 内容</a></nav>
-  <span>MIT 开源</span>
-</div></footer>
+<p class="wrap" style="margin:72px auto 28px;font-size:13px;color:var(--ink3)">MIT 开源 · <a style="color:var(--ik-ivy)" href="https://github.com/Hector-xue/weiguang/releases" target="_blank" rel="noopener">更新记录</a></p>
+<!--ik-foot:weiguang-->
+<footer class="ik-foot">
+  <div class="ik-wrap">
+    <div class="ik-foot-grid">
+      <div>
+        <a class="ik-brand" href="https://ivyea.com/?utm_source=weiguang&amp;utm_medium=footer"><img src="https://ivyea.com/logo.png?v=3" alt="" width="28" height="28" />Ivyea</a>
+        <p data-zh="把 AI 做成每天在用的产品。" data-en="AI-native products you open and use every day.">把 AI 做成每天在用的产品。</p>
+      </div>
+      <div>
+        <h4 data-zh="产品" data-en="Products">产品</h4>
+        <a href="https://ivyea.com/ops/?utm_source=weiguang&amp;utm_medium=footer" target="_blank" rel="noopener">IvyeaOps</a>
+        <a href="https://qianmian.ivyea.com/?utm_source=weiguang&amp;utm_medium=footer" target="_blank" rel="noopener" data-zh="千面" data-en="Qianmian">千面</a>
+        <a href="https://agent.ivyea.com/?utm_source=weiguang&amp;utm_medium=footer" target="_blank" rel="noopener">Ivyea Agent</a>
+        <a href="https://translate.ivyea.com/?utm_source=weiguang&amp;utm_medium=footer" target="_blank" rel="noopener">Ivyea Translate</a>
+        <a href="https://note.ivyea.com/?utm_source=weiguang&amp;utm_medium=footer" target="_blank" rel="noopener">Ivyea Note</a>
+      </div>
+      <div>
+        <h4 data-zh="更多" data-en="More">更多</h4>
+        <a href="https://yujian.ivyea.com/?utm_source=weiguang&amp;utm_medium=footer" target="_blank" rel="noopener" data-zh="余见" data-en="Yujian">余见</a>
+        <a href="https://wg.ivyea.com/?utm_source=weiguang&amp;utm_medium=footer" target="_blank" rel="noopener" aria-current="page" data-zh="微光" data-en="Lumen">微光</a>
+        <a href="https://sayday.ivyea.com/?utm_source=weiguang&amp;utm_medium=footer" target="_blank" rel="noopener" data-zh="日日说" data-en="Sayday">日日说</a>
+        <a href="https://jobs.ivyea.com/?utm_source=weiguang&amp;utm_medium=footer" target="_blank" rel="noopener">Ivyea Jobs</a>
+        <a href="https://amazon.ivyea.com/?utm_source=weiguang&amp;utm_medium=footer" target="_blank" rel="noopener" data-zh="运营沙盘" data-en="Seller Sandbox">运营沙盘</a>
+      </div>
+      <div>
+        <h4 data-zh="关于" data-en="About">关于</h4>
+        <a href="https://github.com/Hector-xue" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:hi@ivyea.com">hi@ivyea.com</a>
+        <button type="button" class="copy" data-copy="xuexiaobao2024y" data-copy-silent><span data-zh="微信" data-en="WeChat">微信</span> xuexiaobao2024y</button>
+      </div>
+    </div>
+    <div class="ik-mark" aria-hidden="true">Ivyea</div>
+    <div class="ik-foot-bottom"><span>© 2026 Ivyea</span><span data-zh="用 AI 做，给每天用。" data-en="Built with AI, for daily use.">用 AI 做，给每天用。</span></div>
+  </div>
+</footer>
+<!--/ik-foot-->
 
+<script src="kit/ivyea-kit.js?v=20261128"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
 <script>
 const DPR=Math.min(window.devicePixelRatio||1,2);
@@ -735,17 +786,8 @@ requestAnimationFrame(loop);
 if(RM)setTimeout(()=>fxs.forEach(o=>o.draw(1.2,.016)),50);
 let rt,lastW=innerWidth;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth===lastW)return;lastW=innerWidth;scalePhones();fxs.forEach(o=>o.init());movePill();},200);});
 
-/* ───── 顶栏：滚动收成胶囊；光点跟着悬停/当前分节滑动 ───── */
-const nav=$('#nav'),pill=$('#pill'),links=$$('#links a');let active=null,hover=null,navOn=false,tick=false;
-function movePill(){const a=hover||active;if(!a){pill.style.opacity=0;return;}pill.style.opacity=1;pill.style.left=a.offsetLeft+'px';pill.style.width=a.offsetWidth+'px';}
-links.forEach(a=>{a.addEventListener('mouseenter',()=>{hover=a;movePill();});});
-$('#links').addEventListener('mouseleave',()=>{hover=null;movePill();});
-function navSync(){tick=false;const on=scrollY>24;if(on!==navOn){navOn=on;nav.classList.toggle('scrolled',on);setTimeout(movePill,620);}
-  // 按页面顺序找当前分节；落在没有导航项的分节（下载）时光点隐去
-  let cur=null;for(const sec of $$('main section[id]')){if(sec.getBoundingClientRect().top<innerHeight*.45)cur=links.find(a=>a.getAttribute('href')==='#'+sec.id)||null;}
-  if(scrollY<innerHeight*.5)cur=null;
-  if(cur!==active){active=cur;links.forEach(a=>a.classList.toggle('on',a===cur));movePill();}}
-addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(navSync);}},{passive:true});navSync();
+/* 顶栏交给 Ivyea Kit（2026-11-28 统一视觉后去掉了光点导航） */
+function movePill(){}
 
 /* 指针柔光 + 卡片高光 */
 const glow=$('#glow');if(matchMedia('(pointer:fine)').matches&&!RM){let gx=-999,gy=-999,tx=-999,ty=-999;
