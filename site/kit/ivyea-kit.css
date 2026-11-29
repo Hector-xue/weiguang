@@ -75,7 +75,7 @@ kbd{padding:.1em .45em;border:1px solid var(--ik-line-2);border-bottom-width:2px
 .ik-top .ik-bar::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
   -webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px)}
 .ik-top.scrolled .ik-bar::before{opacity:1}
-.ik-top.open{transform:none}
+.ik-top.open{transform:none;transition:none}
 .ik-top.open .ik-bar::before{opacity:0}
 .ik-brand{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:16px;white-space:nowrap}
 .ik-brand img{width:28px;height:28px}
