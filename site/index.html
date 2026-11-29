@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#f3eef8">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="kit/ivyea-kit.css?v=20261128">
+<link rel="stylesheet" href="kit/ivyea-kit.css?v=20261129">
 <style>
 :root{
   --ink:#34324d; --ink2:#75738f; --ink3:#a6a4bb; --line:rgba(80,70,140,.10);
@@ -344,6 +344,15 @@ footer.ik-foot{padding:clamp(72px,9vw,120px) 0 36px;margin-top:0}
 h1 em{background-image:linear-gradient(90deg,#3d5a2a,#8ea67a 35%,#b9cc98 55%,#3d5a2a)!important}
 .btn.pri{background:var(--ik-ivy)!important;box-shadow:0 12px 28px -12px rgba(38,59,25,.55)!important}
 .btn.pri:hover{background:var(--ik-ivy-deep)!important}
+/* 手机：首屏按钮留边并上下排，下载卡片的按钮不再并排挤掉版本号 */
+@media (max-width:560px){
+  .hero{padding-left:20px;padding-right:20px}
+  .hero .cta{flex-direction:column;align-items:stretch;width:100%;max-width:340px}
+  .cta .btn{justify-content:center}
+  .dl .cta{flex-direction:column;align-items:stretch}
+  .dl .cta .btn{flex:none}
+  .cta-note{text-wrap:balance;line-height:1.6}
+}
 </style>
 </head>
 <body>
@@ -597,7 +606,7 @@ h1 em{background-image:linear-gradient(90deg,#3d5a2a,#8ea67a 35%,#b9cc98 55%,#3d
 </footer>
 <!--/ik-foot-->
 
-<script src="kit/ivyea-kit.js?v=20261128"></script>
+<script src="kit/ivyea-kit.js?v=20261129"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
 <script>
 const DPR=Math.min(window.devicePixelRatio||1,2);
