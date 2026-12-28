@@ -7,8 +7,8 @@
 **It’s raining. What in my library would suit a slower evening?** Lumen is an open-source listening companion for Android 8.0 and later. It selects tracks by mood and listening habits, then asks your usual music app to play them. It can also stream your own library directly. Basic selection works without an AI model. [MIT license](LICENSE).
 
 <p align="center">
-  <img src="docs/demo/chat.webp" width="39%" alt="The Moment tab suggests three tracks for a rainy day">
-  <img src="docs/demo/library.webp" width="39%" alt="Library with playlists, history, a mood map and a journal">
+  <img src="docs/demo/chat.webp" width="302" alt="The Moment tab suggests three tracks for a rainy day">
+  <img src="docs/demo/library.webp" width="302" alt="Library with playlists, history, a mood map and a journal">
 </p>
 
 *Android Compose screens rendered in Robolectric from the same app source as the release. The library, conversation and playback state use test fixtures. No personal music account was connected.*

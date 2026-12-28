@@ -7,8 +7,8 @@
 **下雨了，想从收藏里找几首慢一点的歌。** 微光是 Android 8.0 及以上的开源听歌伙伴。它能根据心情和听歌习惯选歌，交给常用的音乐应用播放，也可以直接播放你的自建曲库。基础选歌无需模型，代码采用 [MIT](LICENSE) 许可。
 
 <p align="center">
-  <img src="docs/demo/chat.webp" width="39%" alt="此刻页输入下雨了，微光从示例曲库选出三首歌">
-  <img src="docs/demo/library.webp" width="39%" alt="曲库中的歌单、听过、星图和日记入口">
+  <img src="docs/demo/chat.webp" width="302" alt="此刻页输入下雨了，微光从示例曲库选出三首歌">
+  <img src="docs/demo/library.webp" width="302" alt="曲库中的歌单、听过、星图和日记入口">
 </p>
 
 *正式版同源的 Android Compose 界面，用测试曲库在 Robolectric 中渲染。对话和播放状态为示例，未连接个人音乐账号。*
